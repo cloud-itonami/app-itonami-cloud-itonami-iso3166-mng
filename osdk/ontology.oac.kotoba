@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-mng
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mngmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-mng")
+  (:iri-base "https://itonami.cloud/ns/mng-market-entry-compliance#")
+
+  (class :mng-market-entry-compliance/MongoliaLegalEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:mng-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mng-market-entry-compliance/entityId)
+    (:required [:mng-market-entry-compliance/entityId :mng-market-entry-compliance/legalName :mng-market-entry-compliance/legalNameLatin :mng-market-entry-compliance/registrationDate :mng-market-entry-compliance/registrationStatus :mng-market-entry-compliance/authorizedCapitalMnt :mng-market-entry-compliance/isForeignOwned])
+    (:invariant "A MongoliaLegalEntity must have a non-empty legalName and a registrationDate before any phase advancement is permitted; once registrationSta")
+    (:meaning "governed-entity"))
+
+  (class :mng-market-entry-compliance/ForeignInvestmentScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:mng-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mng-market-entry-compliance/screeningId)
+    (:required [:mng-market-entry-compliance/screeningId :mng-market-entry-compliance/investorJurisdiction :mng-market-entry-compliance/foreignStateOwnershipPct :mng-market-entry-compliance/targetOwnershipPct :mng-market-entry-compliance/screeningTriggerSector :mng-market-entry-compliance/medPermissionRequired :mng-market-entry-compliance/screeningDecisionDate :mng-market-entry-compliance/entityId])
+    (:invariant "A ForeignInvestmentScreening record is only valid when foreignStateOwnershipPct >= 50.0 AND targetOwnershipPct >= 33.0 AND screeningTriggerS")
+    (:meaning "gated-decision"))
+
+  (class :mng-market-entry-compliance/MongoliaStatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:mng-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mng-market-entry-compliance/provisionId)
+    (:required [:mng-market-entry-compliance/provisionId :mng-market-entry-compliance/statuteName :mng-market-entry-compliance/articleNumber :mng-market-entry-compliance/provisionTextEn :mng-market-entry-compliance/provisionTextMn :mng-market-entry-compliance/effectiveDate :mng-market-entry-compliance/isSuperseded :mng-market-entry-compliance/screeningId :mng-market-entry-compliance/permitId])
+    (:invariant "A MongoliaStatuteProvision marked isSuperseded=true must reference a valid supersedingProvisionId; no permit may cite a superseded provision")
+    (:meaning "authority-source"))
+
+  (class :mng-market-entry-compliance/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:mng-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mng-market-entry-compliance/phaseId)
+    (:required [:mng-market-entry-compliance/phaseId :mng-market-entry-compliance/phaseName :mng-market-entry-compliance/phaseOrder :mng-market-entry-compliance/estimatedDurationDays :mng-market-entry-compliance/isMandatory :mng-market-entry-compliance/prerequisitePhaseIds :mng-market-entry-compliance/phaseStatus :mng-market-entry-compliance/entityId])
+    (:invariant "A MarketEntryPhase with isMandatory=true cannot be skipped; phaseStatus may only transition forward (not-started -> in-progress -> completed")
+    (:meaning "workflow-state"))
+
+  (class :mng-market-entry-compliance/MongoliaPermitRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:mng-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mng-market-entry-compliance/permitId)
+    (:required [:mng-market-entry-compliance/permitId :mng-market-entry-compliance/issuingAuthority :mng-market-entry-compliance/permitType :mng-market-entry-compliance/issueDate :mng-market-entry-compliance/expiryDate :mng-market-entry-compliance/permitStatus :mng-market-entry-compliance/linkedStatuteProvisionId :mng-market-entry-compliance/phaseId])
+    (:invariant "A MongoliaPermitRecord with permitStatus='active' must have an expiryDate that is either null (perpetual) or in the future; expired permits")
+    (:meaning "authorization-artifact"))
+
+  (class :mng-market-entry-compliance/MongoliaComplianceAuditEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:mng-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mng-market-entry-compliance/auditEntryId)
+    (:required [:mng-market-entry-compliance/auditEntryId :mng-market-entry-compliance/eventTimestamp :mng-market-entry-compliance/eventType :mng-market-entry-compliance/actorId :mng-market-entry-compliance/relatedEntityId :mng-market-entry-compliance/auditHash])
+    (:invariant "A MongoliaComplianceAuditEntry is append-only: once written, no property may be modified; auditHash must be recomputed only at creation time")
+    (:meaning "immutable-ledger"))
+
+  (relation :mng-market-entry-compliance/entityHasScreening
+    (:from :mng-market-entry-compliance/MongoliaLegalEntity)
+    (:to :mng-market-entry-compliance/ForeignInvestmentScreening)
+    (:foreign-key :mng-market-entry-compliance/entityId))
+
+  (relation :mng-market-entry-compliance/screeningRequiresProvision
+    (:from :mng-market-entry-compliance/ForeignInvestmentScreening)
+    (:to :mng-market-entry-compliance/MongoliaStatuteProvision)
+    (:foreign-key :mng-market-entry-compliance/screeningId))
+
+  (relation :mng-market-entry-compliance/entityCompletesPhase
+    (:from :mng-market-entry-compliance/MongoliaLegalEntity)
+    (:to :mng-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :mng-market-entry-compliance/entityId))
+
+  (relation :mng-market-entry-compliance/phaseYieldsPermit
+    (:from :mng-market-entry-compliance/MarketEntryPhase)
+    (:to :mng-market-entry-compliance/MongoliaPermitRecord)
+    (:foreign-key :mng-market-entry-compliance/phaseId))
+
+  (relation :mng-market-entry-compliance/permitAuthorizedByProvision
+    (:from :mng-market-entry-compliance/MongoliaPermitRecord)
+    (:to :mng-market-entry-compliance/MongoliaStatuteProvision)
+    (:foreign-key :mng-market-entry-compliance/permitId))
+
+  (action :mng-market-entry-compliance/register-legal-entity
+    (:target :mng-market-entry-compliance/MongoliaLegalEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a new legal-entity registration filing with GASR, creating the entity record and triggering the initial market-entry phase sequence."))
+
+  (action :mng-market-entry-compliance/initiate-foreign-screening
+    (:target :mng-market-entry-compliance/ForeignInvestmentScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Open a foreign-investment screening case when a foreign-state-owned investor intends to acquire 33%+ of a Mongolian entity in a screened sector."))
+
+  (action :mng-market-entry-compliance/advance-market-entry-phase
+    (:target :mng-market-entry-compliance/MarketEntryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a market-entry phase from in-progress to completed, validating prerequisite phases and emitting an audit entry."))
+
+  (action :mng-market-entry-compliance/issue-permit
+    (:target :mng-market-entry-compliance/MongoliaPermitRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the issuance of a permit or license by a regulatory authority, linking it to the authorizing statute provision and the originating phase."))
+
+  (action :mng-market-entry-compliance/record-audit-entry
+    (:target :mng-market-entry-compliance/MongoliaComplianceAuditEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit-ledger entry capturing a compliance-relevant event for traceability and governance review."))
+
+)

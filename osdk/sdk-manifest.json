@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIso3166Mng",
+  "ontologySha256": "71c9d4764895b9aa7c001b74c3945f9d376db3727fdf00e8f63abb341dddc9b4",
+  "ontologyMetadataSha256": "fcea747a07bceee8e8ca0f32e44b2f7088425e7a7cfc6fb9347d682a26c13aaa",
+  "sdkTreeSha256": "0848e455c72544915322310fa79a331096d143a6169fab610eb9335b5b4ce3ed",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d25fdd54be5ea35866bf0ff2962a2c2d6d05d5fdb1a9cd4b7a23fb159bbf21c8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e8e2e3c61dd362abec62d25823018389d8dd05a183aaa1fff87c667b41f392ab"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "953053ae91fdbddb1a0f18f9850a38d1b5a4210adf944845a231bc5ead359079"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceMarketEntryPhase.ts",
+      "sha256": "70e15db800d5612c455bf58ceeaedb3b0ce30fd690a70b02bf45cbebde497a70"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateForeignScreening.ts",
+      "sha256": "9773f8d468ac835f744f1533d2bc9df84c13c51a93b72e780615b4108ae0b03c"
+    },
+    {
+      "path": "sdk/ontology/actions/issuePermit.ts",
+      "sha256": "e3acdf3ef036b750d1d056a4cc81d26dae1a1446b23911c41b82568d679c951f"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "84df0c20db3f9ba785d5e0c978b19acfc7b437b1c93be35ac84fd42e36a4bb2f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerLegalEntity.ts",
+      "sha256": "69c1ffb22ad8d4bac2103c9594b89fb3311624157ac0d433c69b6b3d0f31e498"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "4742c70e8987c4cf976d0ac6616f44f221ea62109ed513dc186437cb9a161a76"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9b347b9ac7bcdf91ddbfd37dd41d25401385ca6eef133addbde68ff6af86b922"
+    },
+    {
+      "path": "sdk/ontology/objects/ForeignInvestmentScreening.ts",
+      "sha256": "4ce04f6e868ac8fa0349c4248a5ac53e30b31bdd6175c2562a24869aa209e1fb"
+    },
+    {
+      "path": "sdk/ontology/objects/MarketEntryPhase.ts",
+      "sha256": "494599ea9a9f41442e701a7004d10b631ca93dee808077942c53c39ce7c08486"
+    },
+    {
+      "path": "sdk/ontology/objects/MongoliaComplianceAuditEntry.ts",
+      "sha256": "a558c608148ecfcadf4825fac81b5c44604384acf40e3186bfa24931e944e874"
+    },
+    {
+      "path": "sdk/ontology/objects/MongoliaLegalEntity.ts",
+      "sha256": "f0a08cb54e8a46d5f31f6dbaab808b864e79a65ec0c39f16b75c09f6d0f8d9f7"
+    },
+    {
+      "path": "sdk/ontology/objects/MongoliaPermitRecord.ts",
+      "sha256": "410749f9ee6c82f0270544f3054376d7bbe5a66b3b969876ee98049417487ac6"
+    },
+    {
+      "path": "sdk/ontology/objects/MongoliaStatuteProvision.ts",
+      "sha256": "888f3b16991e1fa595fb08f93988722cd30a136013a2824f75b1a7500f4959fd"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
