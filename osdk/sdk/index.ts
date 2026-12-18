@@ -1,22 +1,16 @@
-export {
-  advanceMarketEntryPhase,
-  initiateForeignScreening,
-  issuePermit,
-  recordAuditEntry,
-  registerLegalEntity,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ForeignInvestmentScreening,
-  MarketEntryPhase,
-  MongoliaComplianceAuditEntry,
-  MongoliaLegalEntity,
-  MongoliaPermitRecord,
-  MongoliaStatuteProvision,
+  RepositoryAnchor,
+  Iso3166MngConceptNode,
+  Iso3166MngCrosswalkEdge,
+  Iso3166MngReceipt,
+  Iso3166MngSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
