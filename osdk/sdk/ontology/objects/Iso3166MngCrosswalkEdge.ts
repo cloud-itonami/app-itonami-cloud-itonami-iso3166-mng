@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ForeignInvestmentScreening } from './ForeignInvestmentScreening.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
+import type { Iso3166MngConceptNode } from './Iso3166MngConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MongoliaLegalEntity {
+export namespace Iso3166MngCrosswalkEdge {
   export type PropertyKeys =
-    | 'authorizedCapitalMnt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isForeignOwned'
-    | 'legalName'
-    | 'legalNameLatin'
-    | 'registrationDate'
-    | 'registrationStatus'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly phaseCompletions: MarketEntryPhase.ObjectSet;
-    readonly screeningRecords: ForeignInvestmentScreening.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166MngConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuthorizedCapitalMnt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly authorizedCapitalMnt: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,15 +58,15 @@ export namespace MongoliaLegalEntity {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace MongoliaLegalEntity {
     /**
      *   property status: active
      *
-     *   display name: 'IsForeignOwned'
+     *   display name: 'MappingRelation'
      */
-    readonly isForeignOwned: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly legalName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalNameLatin'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly legalNameLatin: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'TargetConceptCode'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationStatus'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly registrationStatus: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace MongoliaLegalEntity {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MongoliaLegalEntity, MongoliaLegalEntity.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166MngCrosswalkEdge, Iso3166MngCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MongoliaLegalEntity.Props = keyof MongoliaLegalEntity.Props,
-  > = $Osdk.Instance<MongoliaLegalEntity, OPTIONS, K>;
+    K extends keyof Iso3166MngCrosswalkEdge.Props = keyof Iso3166MngCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166MngCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MongoliaLegalEntity.Props = keyof MongoliaLegalEntity.Props,
+    K extends keyof Iso3166MngCrosswalkEdge.Props = keyof Iso3166MngCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MongoliaLegalEntity extends $ObjectTypeDefinition {
+export interface Iso3166MngCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MongoliaLegalEntity';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166MngCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MongoliaLegalEntity.ObjectSet;
-    props: MongoliaLegalEntity.Props;
-    linksType: MongoliaLegalEntity.Links;
-    strictProps: MongoliaLegalEntity.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MongoliaLegalEntity';
-    description: 'A limited liability company (LLC) or other legal form registered with the General Authority for State Registration (GASR / Burtgel), representing the domestic entity side of a mark';
-    displayName: 'Mongolian Legal Entity';
+    objectSet: Iso3166MngCrosswalkEdge.ObjectSet;
+    props: Iso3166MngCrosswalkEdge.Props;
+    linksType: Iso3166MngCrosswalkEdge.Links;
+    strictProps: Iso3166MngCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166MngCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-MNG concepts to external registries.';
+    displayName: 'ISO3166-MNG Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface MongoliaLegalEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phaseCompletions: $ObjectMetadata.Link<MarketEntryPhase, true>;
-      screeningRecords: $ObjectMetadata.Link<ForeignInvestmentScreening, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166MngConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuthorizedCapitalMnt'
+       *   display name: 'CanonicalTargetId'
        */
-      authorizedCapitalMnt: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,15 +193,15 @@ export interface MongoliaLegalEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface MongoliaLegalEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsForeignOwned'
+       *   display name: 'MappingRelation'
        */
-      isForeignOwned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalName'
+       *   display name: 'OntologyVerificationState'
        */
-      legalName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalNameLatin'
+       *   display name: 'RepositoryAnchorId'
        */
-      legalNameLatin: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'TargetConceptCode'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationStatus'
+       *   display name: 'TargetSchemeCode'
        */
-      registrationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface MongoliaLegalEntity extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MongoliaLegalEntity';
+    rid: 'ri.Iso3166MngCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MongoliaLegalEntity = {
+export const Iso3166MngCrosswalkEdge = {
   type: 'object',
-  apiName: 'MongoliaLegalEntity',
+  apiName: 'Iso3166MngCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MongoliaLegalEntity',
+    rid: 'ri.Iso3166MngCrosswalkEdge',
   },
-} satisfies MongoliaLegalEntity & { internalDoNotUseMetadata: { rid: string } } as MongoliaLegalEntity;
+} satisfies Iso3166MngCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166MngCrosswalkEdge;

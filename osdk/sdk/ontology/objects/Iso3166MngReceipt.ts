@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
-import type { MongoliaStatuteProvision } from './MongoliaStatuteProvision.js';
+import type { Iso3166MngSchemeEntry } from './Iso3166MngSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,29 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MongoliaPermitRecord {
+export namespace Iso3166MngReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'expiryDate'
     | 'governanceStatus'
-    | 'issueDate'
-    | 'issuingAuthority'
-    | 'linkedStatuteProvisionId'
-    | 'permitId'
-    | 'permitStatus'
-    | 'permitType'
-    | 'phaseId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly authorizingProvisions: MongoliaStatuteProvision.ObjectSet;
-    readonly sourcePhase: $SingleLinkAccessor<MarketEntryPhase>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166MngSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,57 +64,45 @@ export namespace MongoliaPermitRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ExpiryDate'
-     */
-    readonly expiryDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssueDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issueDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'ReceiptId'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LinkedStatuteProvisionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly linkedStatuteProvisionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitId'
+     *   display name: 'RootCid'
      */
-    readonly permitId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitStatus'
+     *   display name: 'SchemeEntryId'
      */
-    readonly permitStatus: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitType'
+     *   display name: 'StorageBackend'
      */
-    readonly permitType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PhaseId'
-     */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,38 +115,44 @@ export namespace MongoliaPermitRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MongoliaPermitRecord, MongoliaPermitRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166MngReceipt, Iso3166MngReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MongoliaPermitRecord.Props = keyof MongoliaPermitRecord.Props,
-  > = $Osdk.Instance<MongoliaPermitRecord, OPTIONS, K>;
+    K extends keyof Iso3166MngReceipt.Props = keyof Iso3166MngReceipt.Props,
+  > = $Osdk.Instance<Iso3166MngReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MongoliaPermitRecord.Props = keyof MongoliaPermitRecord.Props,
+    K extends keyof Iso3166MngReceipt.Props = keyof Iso3166MngReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MongoliaPermitRecord extends $ObjectTypeDefinition {
+export interface Iso3166MngReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MongoliaPermitRecord';
-  primaryKeyApiName: 'permitId';
+  apiName: 'Iso3166MngReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MongoliaPermitRecord.ObjectSet;
-    props: MongoliaPermitRecord.Props;
-    linksType: MongoliaPermitRecord.Links;
-    strictProps: MongoliaPermitRecord.StrictProps;
-    requiredProps: 'permitId';
-    apiName: 'MongoliaPermitRecord';
-    description: 'An issued or pending permit, license, or permission granted by a Mongolian regulatory authority (MED, GASR, or sectoral regulator) as part of a market-entry filing.';
-    displayName: 'Permit Record';
+    objectSet: Iso3166MngReceipt.ObjectSet;
+    props: Iso3166MngReceipt.Props;
+    linksType: Iso3166MngReceipt.Links;
+    strictProps: Iso3166MngReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166MngReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-MNG.';
+    displayName: 'ISO3166-MNG Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,19 +160,24 @@ export interface MongoliaPermitRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizingProvisions: $ObjectMetadata.Link<MongoliaStatuteProvision, true>;
-      sourcePhase: $ObjectMetadata.Link<MarketEntryPhase, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166MngSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'permitId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,57 +199,45 @@ export interface MongoliaPermitRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpiryDate'
-       */
-      expiryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssueDate'
+       *   display name: 'OntologyVerificationState'
        */
-      issueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'ReceiptId'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkedStatuteProvisionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      linkedStatuteProvisionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitId'
+       *   display name: 'RootCid'
        */
-      permitId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitStatus'
+       *   display name: 'SchemeEntryId'
        */
-      permitStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitType'
+       *   display name: 'StorageBackend'
        */
-      permitType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PhaseId'
-       */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,22 +250,28 @@ export interface MongoliaPermitRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MongoliaPermitRecord';
+    rid: 'ri.Iso3166MngReceipt';
     status: 'ACTIVE';
-    titleProperty: 'permitId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MongoliaPermitRecord = {
+export const Iso3166MngReceipt = {
   type: 'object',
-  apiName: 'MongoliaPermitRecord',
+  apiName: 'Iso3166MngReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'permitId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MongoliaPermitRecord',
+    rid: 'ri.Iso3166MngReceipt',
   },
-} satisfies MongoliaPermitRecord & { internalDoNotUseMetadata: { rid: string } } as MongoliaPermitRecord;
+} satisfies Iso3166MngReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166MngReceipt;
